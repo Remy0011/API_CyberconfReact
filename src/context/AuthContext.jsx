@@ -1,9 +1,19 @@
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { checkIsAdmin } from '../services/api.js'
 
 export const AuthContext = createContext(null)
 
+const INVALID_TOKEN_CODES = [
+  'TOKEN_MISSING',
+  'TOKEN_MALFORMED',
+  'TOKEN_INVALID',
+  'TOKEN_EXPIRED',
+  'TOKEN_USER_NOT_FOUND',
+]
+
 export function AuthProvider({ children }) {
+  const navigate = useNavigate()
   const [token, setToken] = useState(() => localStorage.getItem('token'))
   const [currentLogin, setCurrentLogin] = useState(
     () => localStorage.getItem('login') || '',
@@ -11,27 +21,32 @@ export function AuthProvider({ children }) {
   const [isAdmin, setIsAdmin] = useState(false)
   const [isAuthLoading, setIsAuthLoading] = useState(Boolean(token))
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('login')
     setToken(null)
     setCurrentLogin('')
     setIsAdmin(false)
     setIsAuthLoading(false)
-  }
+  }, [])
+
+  const redirectAfterLogout = useCallback(() => {
+    logout()
+    navigate('/auth', { replace: true })
+  }, [logout, navigate])
 
   useEffect(() => {
     const handleLogout = () => {
-      logout()
-      window.location.replace('/auth')
+      redirectAfterLogout()
     }
 
+    // addEventListener reçoit les déconnexions déclenchées par apiFetch.
     window.addEventListener('auth:logout', handleLogout)
 
     return () => {
       window.removeEventListener('auth:logout', handleLogout)
     }
-  }, [])
+  }, [redirectAfterLogout])
 
   const saveAuthSession = async (newToken, loginId) => {
     localStorage.setItem('token', newToken)
@@ -45,16 +60,9 @@ export function AuthProvider({ children }) {
     } catch (error) {
       if (
         error.status === 401 &&
-        [
-          'TOKEN_MISSING',
-          'TOKEN_MALFORMED',
-          'TOKEN_INVALID',
-          'TOKEN_EXPIRED',
-          'TOKEN_USER_NOT_FOUND',
-        ].includes(error.code)
+        INVALID_TOKEN_CODES.includes(error.code)
       ) {
-        logout()
-        window.location.replace('/auth')
+        redirectAfterLogout()
       }
     }
   }
@@ -72,16 +80,9 @@ export function AuthProvider({ children }) {
       } catch (error) {
         if (
           error.status === 401 &&
-          [
-            'TOKEN_MISSING',
-            'TOKEN_MALFORMED',
-            'TOKEN_INVALID',
-            'TOKEN_EXPIRED',
-            'TOKEN_USER_NOT_FOUND',
-          ].includes(error.code)
+          INVALID_TOKEN_CODES.includes(error.code)
         ) {
-          logout()
-          window.location.replace('/auth')
+          redirectAfterLogout()
         }
       } finally {
         setIsAuthLoading(false)
@@ -89,7 +90,7 @@ export function AuthProvider({ children }) {
     }
 
     checkSession()
-  }, [token])
+  }, [token, redirectAfterLogout])
 
   const value = {
     token,

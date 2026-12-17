@@ -12,8 +12,8 @@ import ProtectedAdminRoute from './components/auth/ProtectedAdminRoute.jsx'
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <Header />
         <main>
           <Routes>
@@ -40,8 +40,8 @@ function App() {
             <Route path="*" element={<Navigate to="/404" replace />} />
           </Routes>
         </main>
-      </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
 

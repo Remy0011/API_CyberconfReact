@@ -17,7 +17,6 @@ function HomePage() {
       const data = await getConferences()
       setConferences(Array.isArray(data) ? data : [])
     } catch (err) {
-      console.error(err)
       setError(err.message)
     } finally {
       setLoading(false)

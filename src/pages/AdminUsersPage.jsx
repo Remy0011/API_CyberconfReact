@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import UserTable from '../components/admin/UserTable.jsx'
 import Loading from '../components/shared/Loading.jsx'
 import ErrorMessage from '../components/shared/ErrorMessage.jsx'
@@ -12,7 +12,7 @@ function AdminUsersPage() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState('')
 
-  async function loadUsers() {
+  const loadUsers = useCallback(async () => {
     setLoading(true)
     setError(null)
 
@@ -24,11 +24,11 @@ function AdminUsersPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [token])
 
   useEffect(() => {
     loadUsers()
-  }, [])
+  }, [loadUsers])
 
   async function handleChangeType(userId, newType) {
     setLoading(true)
@@ -40,6 +40,11 @@ function AdminUsersPage() {
       setSuccess(`Le type de ${userId} a été modifié.`)
       await loadUsers()
     } catch (err) {
+      if (err.code === 'USER_NOT_FOUND') {
+        await loadUsers()
+        setSuccess('Liste des utilisateurs rechargée.')
+        return
+      }
       setError(err)
       setLoading(false)
     }

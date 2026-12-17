@@ -1,4 +1,5 @@
 export function formatDate(date) {
+  // Intl.DateTimeFormat affiche la date dans le format français complet.
   return new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'full',
     timeStyle: 'short',
@@ -23,6 +24,7 @@ export function formatDateForApi(dateTimeLocal) {
   const minutes = String(date.getMinutes()).padStart(2, '0')
   const seconds = String(date.getSeconds()).padStart(2, '0')
 
+  // getTimezoneOffset fournit le décalage local pour construire l'offset ISO.
   const offsetMinutes = -date.getTimezoneOffset()
   const offsetSign = offsetMinutes >= 0 ? '+' : '-'
   const absoluteOffset = Math.abs(offsetMinutes)

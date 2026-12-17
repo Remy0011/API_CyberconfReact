@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import ConferenceForm from '../components/conference/ConferenceForm.jsx'
 import Loading from '../components/shared/Loading.jsx'
 import ErrorMessage from '../components/shared/ErrorMessage.jsx'
@@ -20,7 +20,7 @@ function AdminConferencesPage() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState('')
 
-  async function loadConferences() {
+  const loadConferences = useCallback(async () => {
     setLoading(true)
     setError(null)
 
@@ -32,11 +32,11 @@ function AdminConferencesPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     loadConferences()
-  }, [])
+  }, [loadConferences])
 
   async function handleSave(conferenceData) {
     setSaving(true)
@@ -66,6 +66,7 @@ function AdminConferencesPage() {
   }
 
   async function handleDelete(conference) {
+    // window.confirm demande une confirmation avant une suppression définitive.
     const confirmed = window.confirm(
       `Supprimer la conférence « ${conference.title} » ?`,
     )

@@ -16,7 +16,7 @@ const emptyConference = {
   coordinates: '',
   mainColor: '#005470',
   secondColor: '#0092a3',
-  speakers: [{ firstname: '', lastname: '' }],
+  speakers: [{ id: crypto.randomUUID(), firstname: '', lastname: '' }],
 }
 
 function ConferenceForm({ conference, onSave, loading, error }) {
@@ -40,10 +40,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
         secondColor: conference.design?.secondColor || '#0092a3',
         speakers: conference.speakers?.length
           ? conference.speakers.map((speaker) => ({
+              id: crypto.randomUUID(),
               firstname: speaker.firstname,
               lastname: speaker.lastname,
             }))
-          : [{ firstname: '', lastname: '' }],
+          : [{ id: crypto.randomUUID(), firstname: '', lastname: '' }],
       })
     } else {
       setForm(emptyConference)
@@ -71,7 +72,8 @@ function ConferenceForm({ conference, onSave, loading, error }) {
       ...previous,
       speakers: [
         ...previous.speakers,
-        { firstname: '', lastname: '' },
+        // randomUUID donne une identité stable même après retrait d'un intervenant.
+        { id: crypto.randomUUID(), firstname: '', lastname: '' },
       ],
     }))
   }
@@ -95,6 +97,13 @@ function ConferenceForm({ conference, onSave, loading, error }) {
           .filter((coordinate) => !Number.isNaN(coordinate))
       : []
 
+    const hasAddress =
+      form.addressl1 ||
+      form.addressl2 ||
+      form.postalCode ||
+      form.city ||
+      coordinates.length > 0
+
     const conferenceData = {
       title: form.title,
       date: formatDateForApi(form.date),
@@ -102,14 +111,21 @@ function ConferenceForm({ conference, onSave, loading, error }) {
       content: form.content,
       img: form.img,
       duration: form.duration,
-      osMap: {
-        addressl1: form.addressl1,
-        addressl2: form.addressl2,
-        postalCode: form.postalCode,
-        city: form.city,
-        coordinates,
-      },
-      speakers: form.speakers,
+      ...(hasAddress
+        ? {
+            osMap: {
+              addressl1: form.addressl1,
+              addressl2: form.addressl2,
+              postalCode: form.postalCode,
+              city: form.city,
+              coordinates,
+            },
+          }
+        : {}),
+      speakers: form.speakers.map(({ firstname, lastname }) => ({
+        firstname,
+        lastname,
+      })),
       design: {
         mainColor: form.mainColor,
         secondColor: form.secondColor,
@@ -332,7 +348,7 @@ function ConferenceForm({ conference, onSave, loading, error }) {
       <fieldset>
         <legend>Intervenants</legend>
         {form.speakers.map((speaker, index) => (
-          <div className="speaker-row" key={index}>
+          <div className="speaker-row" key={speaker.id}>
             <label>
               Prénom
               <input
