@@ -18,11 +18,19 @@ function AuthForm() {
   const [loginError, setLoginError] = useState('')
   const [signupError, setSignupError] = useState('')
   const [signupSuccess, setSignupSuccess] = useState('')
+  const [loginDetails, setLoginDetails] = useState([])
+  const [signupDetails, setSignupDetails] = useState([])
+
+  function getFieldDetail(details, field) {
+    const detail = details.find((item) => item.field === field)
+    return detail?.message
+  }
 
   async function handleLogin(event) {
     event.preventDefault()
     setLoginLoading(true)
     setLoginError('')
+    setLoginDetails([])
 
     try {
       const token = await login(loginId, loginPassword)
@@ -30,6 +38,7 @@ function AuthForm() {
       setLoginPassword('')
       navigate('/')
     } catch (error) {
+      setLoginDetails(error.details || [])
       if (error.code === 'INVALID_CREDENTIALS') {
         setLoginError('Identifiant ou mot de passe incorrect')
       } else {
@@ -45,18 +54,16 @@ function AuthForm() {
     setSignupLoading(true)
     setSignupError('')
     setSignupSuccess('')
+    setSignupDetails([])
 
     try {
       await signup(signupId, signupPassword)
       setSignupSuccess('Compte créé. Vous pouvez maintenant vous connecter.')
       setSignupPassword('')
     } catch (error) {
+      setSignupDetails(error.details || [])
       if (error.code === 'USER_ALREADY_EXISTS') {
         setSignupError('Ce login est déjà utilisé.')
-      } else if (error.status === 422 && error.details?.length) {
-        setSignupError(
-          error.details.map((detail) => detail.message).join(' '),
-        )
       } else {
         setSignupError(error.message)
       }
@@ -79,6 +86,11 @@ function AuthForm() {
             autoComplete="username"
             required
           />
+          {getFieldDetail(loginDetails, 'id') && (
+            <span className="field-error">
+              {getFieldDetail(loginDetails, 'id')}
+            </span>
+          )}
         </label>
 
         <label>
@@ -90,6 +102,11 @@ function AuthForm() {
             autoComplete="current-password"
             required
           />
+          {getFieldDetail(loginDetails, 'password') && (
+            <span className="field-error">
+              {getFieldDetail(loginDetails, 'password')}
+            </span>
+          )}
         </label>
 
         {loginLoading && <Loading />}
@@ -112,6 +129,11 @@ function AuthForm() {
             autoComplete="username"
             required
           />
+          {getFieldDetail(signupDetails, 'id') && (
+            <span className="field-error">
+              {getFieldDetail(signupDetails, 'id')}
+            </span>
+          )}
         </label>
 
         <label>
@@ -123,6 +145,11 @@ function AuthForm() {
             autoComplete="new-password"
             required
           />
+          {getFieldDetail(signupDetails, 'password') && (
+            <span className="field-error">
+              {getFieldDetail(signupDetails, 'password')}
+            </span>
+          )}
         </label>
 
         {signupLoading && <Loading />}

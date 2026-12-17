@@ -218,6 +218,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
           min="0"
           step="0.5"
         />
+        {getFieldError('duration') && (
+          <span className="field-error">
+            {getFieldError('duration')}
+          </span>
+        )}
       </label>
 
       <fieldset>
@@ -229,6 +234,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
             value={form.addressl1}
             onChange={handleChange}
           />
+          {getFieldError('osMap.addressl1') && (
+            <span className="field-error">
+              {getFieldError('osMap.addressl1')}
+            </span>
+          )}
         </label>
         <label>
           Adresse 2
@@ -237,6 +247,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
             value={form.addressl2}
             onChange={handleChange}
           />
+          {getFieldError('osMap.addressl2') && (
+            <span className="field-error">
+              {getFieldError('osMap.addressl2')}
+            </span>
+          )}
         </label>
         <label>
           Code postal
@@ -245,6 +260,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
             value={form.postalCode}
             onChange={handleChange}
           />
+          {getFieldError('osMap.postalCode') && (
+            <span className="field-error">
+              {getFieldError('osMap.postalCode')}
+            </span>
+          )}
         </label>
         <label>
           Ville
@@ -253,6 +273,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
             value={form.city}
             onChange={handleChange}
           />
+          {getFieldError('osMap.city') && (
+            <span className="field-error">
+              {getFieldError('osMap.city')}
+            </span>
+          )}
         </label>
         <label>
           Coordonnées latitude, longitude
@@ -262,6 +287,11 @@ function ConferenceForm({ conference, onSave, loading, error }) {
             onChange={handleChange}
             placeholder="48.69, 6.18"
           />
+          {getFieldError('osMap.coordinates') && (
+            <span className="field-error">
+              {getFieldError('osMap.coordinates')}
+            </span>
+          )}
         </label>
       </fieldset>
 
