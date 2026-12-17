@@ -26,3 +26,19 @@
   object-fit: cover;
   vertical-align: middle;
 }
+
+@media (max-width: 700px) {
+  .conference-page {
+    border-top-width: 6px;
+  }
+
+  .conference-page li {
+    display: grid;
+    gap: 8px;
+  }
+
+  .conference-page li img {
+    width: 64px;
+    height: 64px;
+  }
+}
