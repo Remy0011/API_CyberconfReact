@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatDateForApi } from '../../utils/formatDate.js'
 import './ConferenceForm.css'
 
 const emptyConference = {
@@ -96,7 +97,7 @@ function ConferenceForm({ conference, onSave, loading, error }) {
 
     const conferenceData = {
       title: form.title,
-      date: new Date(form.date).toISOString(),
+      date: formatDateForApi(form.date),
       description: form.description,
       content: form.content,
       img: form.img,
