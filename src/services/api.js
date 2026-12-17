@@ -1,34 +1,50 @@
 export const API_URL = 'http://localhost:4555'
 
 async function apiFetch(path, options = {}) {
+  let response
+
   try {
-    const response = await fetch(`${API_URL}${path}`, options)
-    const data = await response.json()
-
-    if (!response.ok) {
-      if (response.status === 401 && path !== '/login') {
-        localStorage.removeItem('token')
-        localStorage.removeItem('login')
-        window.dispatchEvent(new CustomEvent('auth:logout'))
-      }
-
-      const error = new Error(
-        data.message || 'Une erreur est survenue.',
-      )
-      error.status = response.status
-      error.code = data.code
-      error.details = data.details || []
-      throw error
-    }
-
-    return data
+    response = await fetch(`${API_URL}${path}`, options)
   } catch (error) {
+    // Seule une erreur réseau du fetch doit être présentée comme serveur injoignable.
     if (error instanceof TypeError) {
       throw new Error("Le serveur est injoignable")
     }
 
     throw error
   }
+
+  const text = await response.text()
+  let data = {}
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      data = {}
+    }
+  }
+
+  if (!response.ok) {
+    if (response.status === 401 && path !== '/login') {
+      localStorage.removeItem('token')
+      localStorage.removeItem('login')
+      // CustomEvent déclenche l'événement global qui centralise la déconnexion.
+      window.dispatchEvent(new CustomEvent('auth:logout'))
+    }
+
+    let message = data.message || 'Une erreur est survenue.'
+    if (response.status === 500 || response.status === 503) {
+      message = 'Une erreur est survenue. Réessayez plus tard.'
+    }
+
+    const error = new Error(message)
+    error.status = response.status
+    error.code = data.code
+    error.details = data.details || []
+    throw error
+  }
+
+  return data
 }
 
 export async function getConferences() {
@@ -36,6 +52,7 @@ export async function getConferences() {
 }
 
 export async function getConference(id) {
+  // encodeURIComponent protège l'identifiant avant de l'insérer dans l'URL.
   return apiFetch(`/conference/${encodeURIComponent(id)}`)
 }
 
