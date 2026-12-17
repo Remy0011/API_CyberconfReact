@@ -1,0 +1,21 @@
+.conference-stakeholders {
+  margin-top: 24px;
+}
+
+.conference-stakeholders ul {
+  padding-left: 20px;
+}
+
+.conference-stakeholders li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.conference-stakeholders img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}

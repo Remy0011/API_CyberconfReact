@@ -1,0 +1,28 @@
+.conference-page {
+  border-top: 8px solid var(--conference-main);
+}
+
+.conference-page h1,
+.conference-page h2 {
+  color: var(--conference-main);
+}
+
+.conference-page h2 {
+  color: var(--conference-second);
+}
+
+.conference-page ul {
+  padding-left: 20px;
+}
+
+.conference-page li {
+  margin-bottom: 12px;
+}
+
+.conference-page li img {
+  width: 80px;
+  height: 80px;
+  margin-right: 12px;
+  object-fit: cover;
+  vertical-align: middle;
+}
