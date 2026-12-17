@@ -1,4 +1,4 @@
-// React Router est une bibliothèque externe, utilisée ici pour gérer les routes du projet.
+// React Router est une bibliothèque externe : Vite n'a pas de module de routing comme Next.js.
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Header from './components/layout/Header.jsx'
 import HomePage from './pages/HomePage.jsx'

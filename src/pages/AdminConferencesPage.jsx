@@ -20,6 +20,8 @@ function AdminConferencesPage() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState('')
 
+  // useCallback conserve cette fonction entre les rendus avec la liste vide de dépendances.
+  // useEffect peut donc utiliser loadConferences sans recevoir une nouvelle fonction à chaque affichage.
   const loadConferences = useCallback(async () => {
     setLoading(true)
     setError(null)

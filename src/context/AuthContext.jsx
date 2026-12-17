@@ -21,6 +21,8 @@ export function AuthProvider({ children }) {
   const [isAdmin, setIsAdmin] = useState(false)
   const [isAuthLoading, setIsAuthLoading] = useState(Boolean(token))
 
+  // useCallback mémorise la fonction logout entre les rendus.
+  // Cela évite de créer une nouvelle fonction à chaque affichage : https://react.dev/reference/react/useCallback
   const logout = useCallback(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('login')
@@ -30,6 +32,8 @@ export function AuthProvider({ children }) {
     setIsAuthLoading(false)
   }, [])
 
+  // Ces dépendances ne changent pas tant que logout et navigate sont stables,
+  // donc useEffect n'a pas besoin de retirer puis réinstaller l'écouteur d'événements à chaque rendu.
   const redirectAfterLogout = useCallback(() => {
     logout()
     navigate('/auth', { replace: true })

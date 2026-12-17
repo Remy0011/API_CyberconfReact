@@ -18,7 +18,6 @@ function ProtectedAdminRoute({ children }) {
       try {
         await checkIsAdmin(token)
       } catch {
-        // apiFetch declenche deja la deconnexion et la redirection.
       } finally {
         setRouteChecking(false)
       }

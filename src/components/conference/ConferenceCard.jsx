@@ -1,4 +1,3 @@
-// Link crée un lien vers la fiche sans recharger la page.
 import { Link } from 'react-router-dom'
 import { formatDate } from '../../utils/formatDate.js'
 

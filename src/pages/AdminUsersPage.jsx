@@ -12,6 +12,8 @@ function AdminUsersPage() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState('')
 
+  // useCallback conserve cette fonction tant que le token ne change pas.
+  // Elle peut ainsi être utilisée comme dépendance de useEffect sans le déclencher à chaque rendu.
   const loadUsers = useCallback(async () => {
     setLoading(true)
     setError(null)

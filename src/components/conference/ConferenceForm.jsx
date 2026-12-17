@@ -72,7 +72,6 @@ function ConferenceForm({ conference, onSave, loading, error }) {
       ...previous,
       speakers: [
         ...previous.speakers,
-        // randomUUID donne une identité stable même après retrait d'un intervenant.
         { id: crypto.randomUUID(), firstname: '', lastname: '' },
       ],
     }))

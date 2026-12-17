@@ -6,7 +6,6 @@ async function apiFetch(path, options = {}) {
   try {
     response = await fetch(`${API_URL}${path}`, options)
   } catch (error) {
-    // Seule une erreur réseau du fetch doit être présentée comme serveur injoignable.
     if (error instanceof TypeError) {
       throw new Error("Le serveur est injoignable")
     }
