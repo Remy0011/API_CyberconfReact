@@ -1,12 +1,24 @@
 export const API_URL = 'http://localhost:4555'
 
-export async function getConferences() {
+async function apiFetch(path, options = {}) {
   try {
-    const response = await fetch(`${API_URL}/conferences`)
+    const response = await fetch(`${API_URL}${path}`, options)
     const data = await response.json()
 
     if (!response.ok) {
-      throw new Error(data.message || 'Impossible de charger les conférences.')
+      if (response.status === 401 && path !== '/login') {
+        localStorage.removeItem('token')
+        localStorage.removeItem('login')
+        window.dispatchEvent(new CustomEvent('auth:logout'))
+      }
+
+      const error = new Error(
+        data.message || 'Une erreur est survenue.',
+      )
+      error.status = response.status
+      error.code = data.code
+      error.details = data.details || []
+      throw error
     }
 
     return data
@@ -19,27 +31,42 @@ export async function getConferences() {
   }
 }
 
+export async function getConferences() {
+  return apiFetch('/conferences')
+}
+
 export async function getConference(id) {
-  try {
-    const response = await fetch(
-      `${API_URL}/conference/${encodeURIComponent(id)}`,
-    )
-    const data = await response.json()
+  return apiFetch(`/conference/${encodeURIComponent(id)}`)
+}
 
-    if (!response.ok) {
-      const error = new Error(
-        data.message || 'Impossible de charger la conférence.',
-      )
-      error.code = data.code
-      throw error
-    }
+export async function signup(loginId, password) {
+  return apiFetch('/signup', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ id: loginId, password }),
+  })
+}
 
-    return data
-  } catch (error) {
-    if (error instanceof TypeError) {
-      throw new Error("Le serveur est injoignable")
-    }
+export async function login(loginId, password) {
+  const token = await apiFetch('/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ id: loginId, password }),
+  })
 
-    throw error
-  }
+  return token
+}
+
+export async function checkIsAdmin(token) {
+  const data = await apiFetch('/isadmin', {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  return data.isAdmin
 }

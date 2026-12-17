@@ -1,8 +1,13 @@
 import { Navigate } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext.jsx'
+import { useAuth } from '../../hooks/useAuth.js'
+import Loading from '../shared/Loading.jsx'
 
 function ProtectedAdminRoute({ children }) {
-  const { isAuthenticated, isAdmin } = useAuth()
+  const { isAuthenticated, isAdmin, isAuthLoading } = useAuth()
+
+  if (isAuthLoading) {
+    return <Loading />
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/auth" replace />

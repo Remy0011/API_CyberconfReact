@@ -1,6 +1,4 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-// React Router est ajouté car les supports du cours ne proposent pas de gestionnaire de routes à l'exception de celui de Nextjs
-// Il permet de respecter les 6 pages exigées ainsi que les URL admin protégées et est utilisé par des entreprises connues.
 import Header from './components/layout/Header.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ConferencePage from './pages/ConferencePage.jsx'
