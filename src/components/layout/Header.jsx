@@ -10,7 +10,16 @@ function Header() {
         <NavLink to="/">Conférences</NavLink>
         {isAuthenticated ? (
           <>
-            {isAdmin && <NavLink to="/admin/conferences">Administration</NavLink>}
+            {isAdmin && (
+              <>
+                <NavLink to="/admin/conferences">
+                  Administration conférences
+                </NavLink>
+                <NavLink to="/admin/users">
+                  Administration utilisateurs
+                </NavLink>
+              </>
+            )}
             <button type="button" onClick={logout}>Déconnexion</button>
           </>
         ) : (

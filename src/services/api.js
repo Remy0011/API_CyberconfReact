@@ -70,3 +70,59 @@ export async function checkIsAdmin(token) {
 
   return data.isAdmin
 }
+
+export async function createConference(conference, token) {
+  return apiFetch('/conference', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(conference),
+  })
+}
+
+export async function updateConference(id, conference, token) {
+  return apiFetch(`/conference/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(conference),
+  })
+}
+
+export async function deleteConference(id, token) {
+  return apiFetch(`/conference/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+}
+
+export async function getUsers(token) {
+  const data = await apiFetch('/users', {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  if (Array.isArray(data)) {
+    return data
+  }
+
+  return Array.isArray(data.value) ? data.value : []
+}
+
+export async function updateUserType(id, newType, token) {
+  return apiFetch(`/usertype/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ newType }),
+  })
+}

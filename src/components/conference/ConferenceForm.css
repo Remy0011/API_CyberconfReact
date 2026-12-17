@@ -1,0 +1,44 @@
+.conference-form {
+  display: grid;
+  gap: 16px;
+  max-width: 900px;
+}
+
+.conference-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.conference-form input,
+.conference-form textarea {
+  padding: 10px;
+  font: inherit;
+}
+
+.conference-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.conference-form fieldset {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.conference-form .speaker-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.conference-form button {
+  width: fit-content;
+  padding: 10px 16px;
+}
+
+.conference-form .field-error {
+  color: #b91c1c;
+}

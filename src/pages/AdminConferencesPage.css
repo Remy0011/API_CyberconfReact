@@ -1,0 +1,43 @@
+.admin-conferences {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-conference-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-conference-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.admin-conference-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-conference-actions button {
+  padding: 8px 12px;
+}
+
+.admin-success {
+  color: #166534;
+}
+
+@media (max-width: 700px) {
+  .admin-conference-row,
+  .conference-form .speaker-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-conference-actions {
+    flex-wrap: wrap;
+  }
+}
