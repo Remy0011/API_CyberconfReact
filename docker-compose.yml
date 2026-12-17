@@ -1,0 +1,39 @@
+services:
+  web:
+    image: eltwingo/mns:latest
+    pull_policy: always
+    ports:
+      - "4555:80"
+    environment:
+      - ADMIN_LOGIN=admin
+      - ADMIN_PASSWORD=admin
+      - SEED_DEMO_DATA=true
+      - JWT_SECRET=change-me-exam-2026
+      - TZ=Europe/Paris
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo-express:
+    image: mongo-express
+    environment:
+      - ME_CONFIG_MONGODB_URL=mongodb://db:27017
+      - ME_CONFIG_BASICAUTH=false
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "9555:8081"
+
+volumes:
+  mongo-data:
