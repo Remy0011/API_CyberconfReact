@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const handleLogout = () => {
       logout()
-      window.location.assign('/auth')
+      window.location.replace('/auth')
     }
 
     window.addEventListener('auth:logout', handleLogout)
@@ -54,6 +54,7 @@ export function AuthProvider({ children }) {
         ].includes(error.code)
       ) {
         logout()
+        window.location.replace('/auth')
       }
     }
   }
@@ -80,6 +81,7 @@ export function AuthProvider({ children }) {
           ].includes(error.code)
         ) {
           logout()
+          window.location.replace('/auth')
         }
       } finally {
         setIsAuthLoading(false)
